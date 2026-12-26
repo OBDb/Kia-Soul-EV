@@ -1,0 +1,14 @@
+# Synthetic ISO-TP examples for decoder tests.
+command_id: 794.79C.2102|f=2014-2018
+test_cases:
+- expected_values:
+    SOULEV_OBC_AC_V: 230.6
+    SOULEV_OBC_PILOT: 10
+    SOULEV_OBC_T_1: -10
+    SOULEV_OBC_T_2: 29
+    SOULEV_OBC_T_3: 32
+  response: |-
+    79C10176102FFFFFFFF
+    79C2141420902010203
+    79C220405060708001E
+    79C23F61D2000000000
