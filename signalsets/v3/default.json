@@ -36,6 +36,14 @@
     {"id": "SOULEV_HL_HIGH", "path": "Lights", "fmt": {"bix": 55, "len": 1, "max": 1, "unit": "offon" }, "name": "Headlight high beam"},
     {"id": "SOULEV_HL_LOW",  "path": "Lights", "fmt": {"bix": 63, "len": 1, "max": 1, "unit": "offon" }, "name": "Headlight low beam"}
   ]},
+{ "hdr": "794", "rax": "79C", "dbg": true, "cmd": {"21": "02"}, "freq": 5, "filter": { "to": 2019 },
+  "signals": [
+    {"id": "SOULEV_OBC_AC_V",  "path": "Battery.Charger", "fmt": {"bix": 48,  "len": 16, "max": 6553.5,              "div": 10,                                "nullmax": 6553.5, "unit": "volts"   }, "name": "Charger input voltage, AC"},
+    {"id": "SOULEV_OBC_PILOT", "path": "Battery.Charger", "fmt": {"bix": 136, "len": 8,  "max": 85,                  "div": 3,                                 "nullmax": 85,     "unit": "percent" }, "name": "Control pilot duty cycle"},
+    {"id": "SOULEV_OBC_T_1",   "path": "Battery.Charger", "fmt": {"bix": 144, "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                    "unit": "celsius" }, "name": "Charger temperature, channel 1"},
+    {"id": "SOULEV_OBC_T_2",   "path": "Battery.Charger", "fmt": {"bix": 152, "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                    "unit": "celsius" }, "name": "Charger temperature, channel 2"},
+    {"id": "SOULEV_OBC_T_3",   "path": "Battery.Charger", "fmt": {"bix": 160, "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                    "unit": "celsius" }, "name": "Charger temperature, channel 3"}
+  ]},
 { "hdr": "7A0", "rax": "7A8", "fcm1": true, "dbg": true, "cmd": {"22": "B00C"}, "freq": 5,
   "signals": [
     {"id": "SOULEV_HEATED_WHEEL", "path": "Climate", "fmt": {"bix": 34, "len": 1, "max": 1, "unit": "offon" }, "name": "Heated steering wheel"}
@@ -91,6 +99,13 @@
     {"id": "SOULEV_HVAC_COOLANT_T",  "path": "Engine", "fmt": {"bix": 32, "len": 8, "max": 87.5, "min": -40, "div": 2, "add": -40, "unit": "celsius" }, "name": "Coolant temperature",  "suggestedMetric": "engineCoolantTemperature"},
     {"id": "SOULEV_HVAC_INVERTER_T", "path": "Engine", "fmt": {"bix": 96, "len": 8, "max": 87.5, "min": -40, "div": 2, "add": -40, "unit": "celsius" }, "name": "Inverter temperature"}
   ]},
+{ "hdr": "7C5", "rax": "7CD", "dbg": true, "cmd": {"21": "01"}, "freq": 5, "filter": { "to": 2019 },
+  "signals": [
+    {"id": "SOULEV_LDC_OUT_V", "path": "Electrical", "fmt": {"bix": 40, "len": 8, "max": 25.5,                        "div": 10,              "nullmax": 25.5, "unit": "volts"   }, "name": "DC converter output voltage"},
+    {"id": "SOULEV_LDC_OUT_I", "path": "Electrical", "fmt": {"bix": 48, "len": 8, "max": 255,                                                 "nullmax": 255,  "unit": "amps"    }, "name": "DC converter output current"},
+    {"id": "SOULEV_LDC_IN_V",  "path": "Electrical", "fmt": {"bix": 56, "len": 8, "max": 510,               "mul": 2,                         "nullmax": 510,  "unit": "volts"   }, "name": "DC converter input voltage"},
+    {"id": "SOULEV_LDC_T",     "path": "Electrical", "fmt": {"bix": 64, "len": 8, "max": 155,  "min": -100,                      "add": -100, "nullmax": 155,  "unit": "celsius" }, "name": "DC converter temperature"}
+  ]},
 { "hdr": "7C6", "rax": "7CE", "fcm1": true, "cmd": {"22": "B002"}, "freq": 5, "dbgfilter": { "to": 2015, "years": [2017, 2018, 2019, 2020], "from": 2022 },
   "signals": [
     {"id": "SOULEV_ODO_KM", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, km",    "suggestedMetric": "odometer"},
@@ -125,6 +140,32 @@
   "signals": [
     {"id": "SOULEV_WHEEL_ANGLE_ABS",    "path": "Tires",  "fmt": {"bix": 56, "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "degrees" }, "name": "Wheel turn angle, absolute"},
     {"id": "SOULEV_MDPS_MOTOR_CURRENT", "path": "Engine", "fmt": {"bix": 88, "len": 8,  "max": 127,    "min": -128,               "sign": true, "unit": "amps"    }, "name": "Motor-driven power steering current"}
+  ]},
+{ "hdr": "7D6", "rax": "7DE", "dbg": true, "cmd": {"21": "06"}, "freq": 15, "filter": { "to": 2019 },
+  "signals": [
+    {"id": "SOULEV_TP_FL_G1", "path": "Tires", "fmt": {"bix": 32,  "len": 8, "max": 63.75,             "div": 4,             "nullmin": 0,   "nullmax": 63.75, "unit": "psi"     }, "name": "Front left tire pressure",     "suggestedMetric": "frontLeftTirePressure"},
+    {"id": "SOULEV_TT_FL_G1", "path": "Tires", "fmt": {"bix": 40,  "len": 8, "max": 205,   "min": -50,           "add": -50, "nullmin": -50, "nullmax": 205,   "unit": "celsius" }, "name": "Front left tire temperature",  "suggestedMetric": "frontLeftTireTemperature"},
+    {"id": "SOULEV_TP_FR_G1", "path": "Tires", "fmt": {"bix": 96,  "len": 8, "max": 63.75,             "div": 4,             "nullmin": 0,   "nullmax": 63.75, "unit": "psi"     }, "name": "Front right tire pressure",    "suggestedMetric": "frontRightTirePressure"},
+    {"id": "SOULEV_TT_FR_G1", "path": "Tires", "fmt": {"bix": 104, "len": 8, "max": 205,   "min": -50,           "add": -50, "nullmin": -50, "nullmax": 205,   "unit": "celsius" }, "name": "Front right tire temperature", "suggestedMetric": "frontRightTireTemperature"},
+    {"id": "SOULEV_TP_RL_G1", "path": "Tires", "fmt": {"bix": 160, "len": 8, "max": 63.75,             "div": 4,             "nullmin": 0,   "nullmax": 63.75, "unit": "psi"     }, "name": "Rear left tire pressure",      "suggestedMetric": "rearLeftTirePressure"},
+    {"id": "SOULEV_TT_RL_G1", "path": "Tires", "fmt": {"bix": 168, "len": 8, "max": 205,   "min": -50,           "add": -50, "nullmin": -50, "nullmax": 205,   "unit": "celsius" }, "name": "Rear left tire temperature",   "suggestedMetric": "rearLeftTireTemperature"},
+    {"id": "SOULEV_TP_RR_G1", "path": "Tires", "fmt": {"bix": 224, "len": 8, "max": 63.75,             "div": 4,             "nullmin": 0,   "nullmax": 63.75, "unit": "psi"     }, "name": "Rear right tire pressure",     "suggestedMetric": "rearRightTirePressure"},
+    {"id": "SOULEV_TT_RR_G1", "path": "Tires", "fmt": {"bix": 232, "len": 8, "max": 205,   "min": -50,           "add": -50, "nullmin": -50, "nullmax": 205,   "unit": "celsius" }, "name": "Rear right tire temperature",  "suggestedMetric": "rearRightTireTemperature"}
+  ]},
+{ "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"21": "00"}, "freq": 1, "filter": { "to": 2019 },
+  "signals": [
+    {"id": "SOULEV_VMCU_TIMER",     "path": "Control",      "fmt": {"bix": 57,  "len": 1, "max": 1, "unit": "offon" }, "name": "Charge timer off"},
+    {"id": "SOULEV_VMCU_ECO",       "path": "Control",      "fmt": {"bix": 58,  "len": 1, "max": 1, "unit": "offon" }, "name": "Economy mode off"},
+    {"id": "SOULEV_VMCU_B",         "path": "Transmission", "fmt": {"bix": 59,  "len": 1, "max": 1, "unit": "offon" }, "name": "Selector flag, B"},
+    {"id": "SOULEV_VMCU_D",         "path": "Transmission", "fmt": {"bix": 60,  "len": 1, "max": 1, "unit": "offon" }, "name": "Selector flag, D"},
+    {"id": "SOULEV_VMCU_N",         "path": "Transmission", "fmt": {"bix": 61,  "len": 1, "max": 1, "unit": "offon" }, "name": "Selector flag, N"},
+    {"id": "SOULEV_VMCU_R",         "path": "Transmission", "fmt": {"bix": 62,  "len": 1, "max": 1, "unit": "offon" }, "name": "Selector flag, R"},
+    {"id": "SOULEV_VMCU_P",         "path": "Transmission", "fmt": {"bix": 63,  "len": 1, "max": 1, "unit": "offon" }, "name": "Selector flag, P"},
+    {"id": "SOULEV_VMCU_BRAKE",     "path": "Control",      "fmt": {"bix": 78,  "len": 1, "max": 1, "unit": "offon" }, "name": "Brake pedal released"},
+    {"id": "SOULEV_VMCU_STOP_LAMP", "path": "Lights",       "fmt": {"bix": 79,  "len": 1, "max": 1, "unit": "offon" }, "name": "Brake light flag"},
+    {"id": "SOULEV_VMCU_IGN",       "path": "Control",      "fmt": {"bix": 107, "len": 1, "max": 1, "unit": "offon" }, "name": "Ignition flag"},
+    {"id": "SOULEV_VMCU_FAN",       "path": "Control",      "fmt": {"bix": 108, "len": 1, "max": 1, "unit": "offon" }, "name": "Radiator fan flag"},
+    {"id": "SOULEV_VMCU_PUMP",      "path": "Control",      "fmt": {"bix": 109, "len": 1, "max": 1, "unit": "offon" }, "name": "Coolant pump flag"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "cmd": {"21": "01"}, "freq": 0.25, "dbgfilter": { "to": 2020, "from": 2022 },
   "signals": [
@@ -183,6 +224,25 @@
     {"id": "SOULEV_DRIVE_MOTOR_SPD_1",    "path": "Movement", "fmt": {"bix": 424, "len": 16, "max": 32767,     "min": -32768,              "sign": true, "unit": "rpm"           }, "name": "Drive motor speed 1"},
     {"id": "SOULEV_DRIVE_MOTOR_SPD_2",    "path": "Movement", "fmt": {"bix": 440, "len": 16, "max": 32767,     "min": -32768,              "sign": true, "unit": "rpm"           }, "name": "Drive motor speed 2"},
     {"id": "SOULEV_ISOLATION_RES",        "path": "Engine",   "fmt": {"bix": 456, "len": 16, "max": 65535,                                               "unit": "kiloohms"      }, "name": "Isolation resistance"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"21": "05"}, "freq": 5, "filter": { "to": 2019 },
+  "signals": [
+    {"id": "SOULEV_HVBAT_CMU097_VOLT_G1", "path": "Battery.Modules.097", "fmt": {"bix": 32,  "len": 8,  "max": 5.1,                 "div": 50,               "nullmin": 0,    "nullmax": 5.1,   "unit": "volts"   }, "name": "HV battery module 097 voltage"},
+    {"id": "SOULEV_HVBAT_CMU098_VOLT_G1", "path": "Battery.Modules.098", "fmt": {"bix": 40,  "len": 8,  "max": 5.1,                 "div": 50,               "nullmin": 0,    "nullmax": 5.1,   "unit": "volts"   }, "name": "HV battery module 098 voltage"},
+    {"id": "SOULEV_HVBAT_CMU099_VOLT_G1", "path": "Battery.Modules.099", "fmt": {"bix": 48,  "len": 8,  "max": 5.1,                 "div": 50,               "nullmin": 0,    "nullmax": 5.1,   "unit": "volts"   }, "name": "HV battery module 099 voltage"},
+    {"id": "SOULEV_HVBAT_CMU100_VOLT_G1", "path": "Battery.Modules.100", "fmt": {"bix": 56,  "len": 8,  "max": 5.1,                 "div": 50,               "nullmin": 0,    "nullmax": 5.1,   "unit": "volts"   }, "name": "HV battery module 100 voltage"},
+    {"id": "SOULEV_BAT_MODULE_06_T",      "path": "Battery",             "fmt": {"bix": 72,  "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                   "unit": "celsius" }, "name": "Battery module 6 temperature"},
+    {"id": "SOULEV_BAT_MODULE_07_T",      "path": "Battery",             "fmt": {"bix": 80,  "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                   "unit": "celsius" }, "name": "Battery module 7 temperature"},
+    {"id": "SOULEV_BAT_MODULE_08_T",      "path": "Battery",             "fmt": {"bix": 88,  "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                   "unit": "celsius" }, "name": "Battery module 8 temperature"},
+    {"id": "SOULEV_BAT_CELL_SPREAD",      "path": "Battery",             "fmt": {"bix": 160, "len": 8,  "max": 5.1,                 "div": 50,                                "nullmax": 5.1,   "unit": "volts"   }, "name": "Battery cell voltage spread"},
+    {"id": "SOULEV_BMS_DUTY_RAW",         "path": "Battery",             "fmt": {"bix": 176, "len": 8,  "max": 255,                                                           "nullmax": 255,   "unit": "scalar"  }, "name": "Battery controller duty channel, raw"},
+    {"id": "SOULEV_BAT_HEATER_1_T",       "path": "Battery",             "fmt": {"bix": 184, "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                   "unit": "celsius" }, "name": "Battery heater 1 temperature"},
+    {"id": "SOULEV_BAT_HEATER_2_T",       "path": "Battery",             "fmt": {"bix": 192, "len": 8,  "max": 127,    "min": -128,            "sign": true, "nullmin": -128,                   "unit": "celsius" }, "name": "Battery heater 2 temperature"},
+    {"id": "SOULEV_BAT_DET_MAX",          "path": "Battery",             "fmt": {"bix": 200, "len": 16, "max": 6553.5,              "div": 10,                                "nullmax": 100.1, "unit": "percent" }, "name": "Reported deterioration, maximum"},
+    {"id": "SOULEV_BAT_DET_MAX_ID",       "path": "Battery",             "fmt": {"bix": 216, "len": 8,  "max": 255,                                          "nullmin": 0,    "nullmax": 101,   "unit": "scalar"  }, "name": "Cell index, maximum deterioration"},
+    {"id": "SOULEV_BAT_DET_MIN",          "path": "Battery",             "fmt": {"bix": 224, "len": 16, "max": 6553.5,              "div": 10,                                "nullmax": 100.1, "unit": "percent" }, "name": "Reported deterioration, minimum"},
+    {"id": "SOULEV_BAT_DET_MIN_ID",       "path": "Battery",             "fmt": {"bix": 240, "len": 8,  "max": 255,                                          "nullmin": 0,    "nullmax": 101,   "unit": "scalar"  }, "name": "Cell index, minimum deterioration"},
+    {"id": "SOULEV_HVBAT_SOC_DISP_G1",    "path": "Battery",             "fmt": {"bix": 248, "len": 8,  "max": 127.5,               "div": 2,                                 "nullmax": 100.5, "unit": "percent" }, "name": "HV battery charge",                    "suggestedMetric": "stateOfCharge"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "fcm1": true, "cmd": {"22": "0101"}, "freq": 1, "dbgfilter": { "to": 2020, "from": 2022 },
   "signals": [
@@ -360,5 +420,8 @@
   "signals": [
     {"id": "SOULEV_AC_COMPRESSOR_OPERATION_RPM", "path": "Climate", "fmt": {"bix": 208, "len": 16, "max": 1310700, "mul": 20, "unit": "rpm" }, "name": "A/C compressor operation RPM"}
   ]}
+],
+"signalGroups": [
+  {"id": "SOULEV_HVBAT_CMU_VOLT", "path": "Battery.Modules", "matchingRegex": "SOULEV_HVBAT_(CMU\\d+)_VOLT(?:_G1)?", "name": "HV battery pack voltage", "suggestedMetricGroup": "batteryModulesVoltage"}
 ]
 }
